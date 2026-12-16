@@ -24,6 +24,14 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [slim, setSlim] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSlim(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -53,13 +61,26 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold-400/25 bg-paper/95 backdrop-blur-md">
-      <div className="border-b border-gold-400/15 px-4 py-2 text-center text-[10px] tracking-[0.22em] uppercase text-ink-700">
-        Code <span className="text-gold-200">NYISHI10</span> for 10% off
-        <span className="hidden sm:inline"> · Free shipping above ₹1,999</span>
+    <header className={`sticky top-0 z-40 border-b border-gold-400/25 bg-paper/95 backdrop-blur-md ${slim ? 'is-slim' : ''}`}>
+      <div className="marquee border-b border-gold-400/15 py-2 text-[10px] tracking-[0.22em] uppercase text-ink-700">
+        <p className="sr-only">Code NYISHI10 for 10% off. Free shipping above ₹1,999. Hand-cast Dokra brass.</p>
+        <div className="marquee-track" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="px-3">
+              Code <span className="text-gold-200">NYISHI10</span> for 10% off
+              <span className="px-3 text-gold-400">·</span>
+              Free shipping above ₹1,999
+              <span className="px-3 text-gold-400">·</span>
+              Hand-cast Dokra brass
+              <span className="px-3 text-gold-400">·</span>
+              Lost-wax, not stamped
+              <span className="px-3 text-gold-400">·</span>
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="mx-auto flex h-[5.5rem] min-w-0 max-w-7xl items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="brand-row mx-auto flex h-[5.5rem] min-w-0 max-w-7xl items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <button
           type="button"
           className="p-2 text-ink-950 lg:hidden"
@@ -125,7 +146,7 @@ export function Header() {
             <ShoppingBag size={16} />
             <span className="hidden sm:inline">Bag</span>
             {totalCartCount > 0 && (
-              <span className="flex h-5 w-5 items-center justify-center bg-gold-400 text-[11px] font-semibold text-ink-950">
+              <span key={totalCartCount} className="count-pop flex h-5 w-5 items-center justify-center bg-gold-400 text-[11px] font-semibold text-ink-950">
                 {totalCartCount}
               </span>
             )}
@@ -150,12 +171,23 @@ export function Header() {
       {menuOpen && (
         <nav className="border-t border-gold-400/20 px-6 py-6 lg:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-4">
-            {LINKS.map((link) => (
-              <Link key={link.label} to={link.to} className="font-serif text-2xl text-ink-950" onClick={() => setMenuOpen(false)}>
+            {LINKS.map((link, index) => (
+              <Link
+                key={link.label}
+                to={link.to}
+                style={{ animationDelay: `${index * 55}ms` }}
+                className="menu-item font-serif text-2xl text-ink-950"
+                onClick={() => setMenuOpen(false)}
+              >
                 {link.label}
               </Link>
             ))}
-            <Link to="/policies" className="font-serif text-2xl text-ink-950" onClick={() => setMenuOpen(false)}>
+            <Link
+              to="/policies"
+              style={{ animationDelay: `${LINKS.length * 55}ms` }}
+              className="menu-item font-serif text-2xl text-ink-950"
+              onClick={() => setMenuOpen(false)}
+            >
               Care & policies
             </Link>
           </div>

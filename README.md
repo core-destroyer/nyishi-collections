@@ -2,7 +2,7 @@
 
 Shop for hand-cast Dokra brass jewellery and tribal art. The public site is [nyishicollections.com](https://nyishicollections.com). The source of the live deploy is [core-destroyer/nyishi-collections](https://github.com/core-destroyer/nyishi-collections) on `main`.
 
-This file is the map for a later change. Read it before editing. Keep the night-museum look, the routes, and the Razorpay seam. Do not rebuild the stack.
+This file is the map for a later change. Read it before editing. Keep the cream-and-gold look, the routes, and the Razorpay seam. Do not rebuild the stack.
 
 ## Stack
 
@@ -28,7 +28,7 @@ Vintage paper and antique gold. The page is cream, the type is warm brown, and t
 
 Headings are Cormorant Garamond. Body is Inter. Both load from `index.html`.
 
-Reuse the classes in `src/index.css`: `eyebrow`, `rule`, `gold-link`, `case`, `plate`, `field`, `btn-gold`, `btn-line`, `reveal`, `arrive`, `kenburns`, `card-lift`. `arrive` plays as the hero loads. `kenburns` slowly scales a photograph. `card-lift` raises a piece on hover. `Reveal` fades a block in on scroll. All of these stop when the visitor prefers reduced motion. Do not disable page zoom.
+Reuse the classes in `src/index.css`: `eyebrow`, `rule`, `gold-link`, `case`, `plate`, `field`, `btn-gold`, `btn-line`, `reveal`, `arrive`, `kenburns`, `card-lift`, `photo-in`, `hero-panel`, `marquee`, `route-veil`. The offer line scrolls. The hero photograph slowly zooms. Changing page draws a cream veil with a gold edge. Pieces unmask one after another and lift on hover. `Reveal` fades a block in on scroll. All of these stop when the visitor prefers reduced motion. Do not disable page zoom.
 
 The logo is a transparent PNG (`src/assets/logo.png`, also `public/logo.png`). The white field has been removed. Do not put it back on a white rectangle, and do not swap in the old JPEG.
 

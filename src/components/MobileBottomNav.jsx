@@ -10,13 +10,18 @@ function Item({ to, label, icon: Icon, count, end }) {
       end={end}
       className={({ isActive }) => `relative flex flex-col items-center text-[10px] tracking-wide ${isActive ? 'text-gold-200' : 'text-ink-700'}`}
     >
-      <Icon size={18} />
-      {count > 0 && (
-        <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center bg-gold-400 text-[9px] font-semibold text-ink-950">
-          {count}
-        </span>
+      {({ isActive }) => (
+        <>
+          <Icon size={18} />
+          {isActive && <span className="nav-pip" aria-hidden="true" />}
+          {count > 0 && (
+            <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center bg-gold-400 text-[9px] font-semibold text-ink-950">
+              {count}
+            </span>
+          )}
+          <span className="mt-1">{label}</span>
+        </>
       )}
-      <span className="mt-1">{label}</span>
     </NavLink>
   );
 }
