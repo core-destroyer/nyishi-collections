@@ -5,9 +5,12 @@ on:
     branches:
       - main
   schedule:
-    # Checks and syncs fresh code every 5 minutes
+    # Checks collaborator fork and syncs/deploys every 5 minutes
     - cron: '*/5 * * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: deploy-milesweb
@@ -20,6 +23,23 @@ jobs:
     steps:
       - name: Checkout latest code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync updates from collaborator fork (vipulmyzenmoney-maker)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git fetch https://github.com/vipulmyzenmoney-maker/nyishi-collections.git main; then
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+              git merge --no-edit FETCH_HEAD
+              git push origin HEAD:main || echo "Note: push to origin main skipped"
+            else
+              echo "Already up to date with vipulmyzenmoney-maker/nyishi-collections."
+            fi
+          else
+            echo "Could not fetch vipulmyzenmoney-maker/nyishi-collections, continuing with origin/main."
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
