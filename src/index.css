@@ -262,15 +262,6 @@ body::before {
   animation: ken-hero 5.5s ease-in-out infinite alternate;
 }
 
-.hero-gleam {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, rgba(251, 246, 238, 0.72) 50%, transparent 65%);
-  animation: sheen 2.4s ease 1.2s infinite;
-}
-
 .hero-caption {
   animation: caption-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
 }
@@ -585,7 +576,6 @@ header.is-slim .brand-row {
   .hero-actions,
   .hero-facts > div,
   .hero-slit,
-  .hero-gleam,
   .hero-caption,
   .hero-tilt,
   .search-sheet,

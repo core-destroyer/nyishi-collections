@@ -74,7 +74,6 @@ export function HomePage() {
                   alt={featured.name}
                   className="kenburns aspect-[4/5] w-full object-cover"
                 />
-                <span className="hero-gleam" aria-hidden="true" />
                 <div className="hero-caption absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-paper via-paper/90 to-transparent p-6">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-gold-200">{featured.tag}</p>
                   <h2 className="mt-1 font-serif text-3xl">{featured.name}</h2>
