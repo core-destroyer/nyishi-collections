@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { BrandMark } from './BrandMark';
 
 const LINKS = [
-  { to: '/collection', label: 'Collection', end: true },
+  { to: '/collection', label: 'Collection' },
   { to: '/collection?category=necklaces', label: 'Necklaces' },
   { to: '/collection?category=earrings', label: 'Earrings' },
   { to: '/collection?category=bangles', label: 'Bangles' },
   { to: '/collection?category=dokra-art', label: 'Art' },
   { to: '/story', label: 'The Craft' },
+  { to: '/policies', label: 'Care & policies' },
 ];
 
-function navClass(isActive) {
-  return `gold-link text-[11px] tracking-[0.22em] uppercase ${isActive ? 'is-active text-gold-200' : 'text-ink-950'}`;
+function linkActive(to, location) {
+  const url = new URL(to, 'http://nyishi.local');
+  if (url.pathname !== location.pathname) return false;
+  const wanted = url.searchParams.get('category');
+  const current = new URLSearchParams(location.search).get('category');
+  if (wanted) return wanted === current;
+  if (url.pathname === '/collection') return !current;
+  return true;
 }
 
 export function Header() {
@@ -39,6 +46,29 @@ export function Header() {
     setMenuOpen(false);
   }, [location.pathname, location.search]);
 
+  useEffect(() => {
+    setSearchOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    function onKey(event) {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      setSearchOpen(false);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   function pushQuery(value) {
     const next = new URLSearchParams(location.pathname === '/collection' ? location.search : '');
     if (value.trim()) next.set('q', value.trim());
@@ -60,8 +90,18 @@ export function Header() {
     setSearchOpen(false);
   }
 
+  function toggleMenu() {
+    setSearchOpen(false);
+    setMenuOpen((open) => !open);
+  }
+
+  function toggleSearch() {
+    setMenuOpen(false);
+    setSearchOpen((open) => !open);
+  }
+
   return (
-    <header className={`sticky top-0 z-40 border-b border-gold-400/25 bg-paper/95 backdrop-blur-md ${slim ? 'is-slim' : ''}`}>
+    <header className={`site-header sticky top-0 border-b border-gold-400/25 bg-paper ${slim ? 'is-slim' : ''}`}>
       <div className="marquee border-b border-gold-400/15 py-2 text-[10px] tracking-[0.22em] uppercase text-ink-700">
         <p className="sr-only">Code NYISHI10 for 10% off. Free shipping above ₹1,999. Hand-cast Dokra brass.</p>
         <div className="marquee-track" aria-hidden="true">
@@ -80,58 +120,34 @@ export function Header() {
         </div>
       </div>
 
-      <div className="brand-row mx-auto flex h-[5.5rem] min-w-0 max-w-7xl items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="brand-row mx-auto flex h-20 min-w-0 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
-          className="p-2 text-ink-950 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-gold-400/40 text-ink-950"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={toggleMenu}
         >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <BrandMark className="h-14 sm:h-16" />
+        <BrandMark className="h-12 sm:h-14" />
 
-        <nav className="ml-6 hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {LINKS.map((link) => (
-            <NavLink
-              key={link.label}
-              to={link.to}
-              end={link.end}
-              className={({ isActive }) => navClass(isActive && !link.to.includes('?'))}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
-          <form onSubmit={onSearchSubmit} className="relative hidden md:block" role="search">
-            <label htmlFor="site-search" className="sr-only">Search the collection</label>
-            <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-700" />
-            <input
-              id="site-search"
-              value={query}
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder="Search hasuli, earrings, art"
-              className="field w-52 py-2 pl-9 pr-3 text-xs lg:w-64"
-            />
-          </form>
-
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
-            className="p-2 text-ink-950 md:hidden"
-            aria-label="Search"
-            onClick={() => setSearchOpen((open) => !open)}
+            className="inline-flex h-11 w-11 items-center justify-center text-ink-950"
+            aria-label={searchOpen ? 'Close search' : 'Search'}
+            aria-expanded={searchOpen}
+            onClick={toggleSearch}
           >
-            <Search size={18} />
+            {searchOpen ? <X size={18} /> : <Search size={18} />}
           </button>
 
-          <Link to="/wishlist" className="relative p-2 text-ink-950" aria-label="Wishlist">
-            <Heart size={20} />
+          <Link to="/wishlist" className="relative inline-flex h-11 w-11 items-center justify-center text-ink-950" aria-label="Wishlist">
+            <Heart size={18} />
             {wishlist.length > 0 && (
-              <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center bg-gold-400 text-[10px] font-semibold text-ink-950">
+              <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center bg-gold-400 text-[10px] font-semibold text-ink-950">
                 {wishlist.length}
               </span>
             )}
@@ -140,7 +156,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="relative inline-flex items-center gap-2 border border-gold-400/50 px-3 py-2 text-[11px] uppercase tracking-[0.18em] text-ink-950"
+            className="relative inline-flex h-11 items-center gap-2 border border-gold-400/50 px-3 text-[11px] uppercase tracking-[0.18em] text-ink-950"
             aria-label="Open bag"
           >
             <ShoppingBag size={16} />
@@ -155,41 +171,38 @@ export function Header() {
       </div>
 
       {searchOpen && (
-        <form onSubmit={onSearchSubmit} className="px-4 pb-4 md:hidden" role="search">
-          <label htmlFor="mobile-search" className="sr-only">Search the collection</label>
+        <form onSubmit={onSearchSubmit} className="search-sheet border-t border-gold-400/20 px-4 py-4 sm:px-6" role="search">
+          <label htmlFor="site-search" className="sr-only">Search the collection</label>
           <input
-            id="mobile-search"
+            id="site-search"
             value={query}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search hasuli, earrings, art"
-            className="field w-full"
+            className="field w-full text-base"
             autoFocus
           />
         </form>
       )}
 
       {menuOpen && (
-        <nav className="border-t border-gold-400/20 px-6 py-6 lg:hidden" aria-label="Mobile">
-          <div className="flex flex-col gap-4">
-            {LINKS.map((link, index) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                style={{ animationDelay: `${index * 55}ms` }}
-                className="menu-item font-serif text-2xl text-ink-950"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/policies"
-              style={{ animationDelay: `${LINKS.length * 55}ms` }}
-              className="menu-item font-serif text-2xl text-ink-950"
-              onClick={() => setMenuOpen(false)}
-            >
-              Care & policies
-            </Link>
+        <nav className="menu-screen" aria-label="Primary">
+          <p className="eyebrow">The house</p>
+          <div className="mt-6 flex max-w-xl flex-col">
+            {LINKS.map((link, index) => {
+              const active = linkActive(link.to, location);
+              return (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  style={{ animationDelay: `${index * 60}ms` }}
+                  className={`menu-item border-b border-gold-400/20 py-3 font-serif text-4xl sm:text-5xl ${active ? 'text-gold-200' : 'text-ink-950'}`}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         </nav>
       )}

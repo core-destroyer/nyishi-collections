@@ -54,7 +54,7 @@ Defined in `src/App.jsx`. `Layout` wraps every page with the header, footer, mob
 
 **Add or edit a piece.** Edit the `PRODUCTS` array in `src/data/products.js`. Each object needs a unique numeric `id`, a unique `slug`, a `category` id from `CATEGORIES`, `price`, `originalPrice`, `rating`, `reviews`, `tag`, `image`, `secondaryImage`, `description`, `material`, `craft`, `origin`, `weight`, and `inStock`. The piece URL is `/piece/<slug>`. Do not rename a slug that may already have been shared. Home shows the first four products, and the hero features `PRODUCTS[0]`.
 
-**Add a category.** Add it to `CATEGORIES` in the same file. Use a new `id` and point products at it. Header links are the `LINKS` array in `src/components/Header.jsx`. Footer and the home “rooms” row read `CATEGORIES` themselves.
+**Add a category.** Add it to `CATEGORIES` in the same file. Use a new `id` and point products at it. The menu links are the `LINKS` array in `src/components/Header.jsx`. The bar itself stays a menu button, the mark, search, wishlist, and bag. Do not put those links back in a row beside the logo, and do not put the search field in that row. Footer and the home “rooms” row read `CATEGORIES` themselves.
 
 **Contact, phone, email, WhatsApp.** Edit `src/data/site.js` only. The header, footer, mobile chat button, and the enquire link on a piece all call `whatsappLink()`.
 
