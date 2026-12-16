@@ -67,7 +67,7 @@ export function PiecePage() {
       <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
         <div>
           <div className="plate case overflow-hidden">
-            <img src={shown} alt={product.name} className="aspect-square w-full object-cover" />
+            <img src={shown} alt={product.name} className="h-[36vh] w-full object-cover sm:h-auto sm:aspect-square" />
           </div>
           {product.secondaryImage && (
             <div className="mt-3 flex gap-3">

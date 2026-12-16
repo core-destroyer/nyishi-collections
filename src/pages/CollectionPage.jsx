@@ -44,7 +44,7 @@ export function CollectionPage() {
         {query ? <> for “{query}”</> : null}
       </p>
 
-      <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-2">
+      <div className="mt-8 flex flex-wrap gap-2">
         {CATEGORIES.map((item) => {
           const selected = item.id === activeCategory;
           return (
@@ -69,7 +69,7 @@ export function CollectionPage() {
           id="sort"
           value={activeSort}
           onChange={(event) => update('sort', event.target.value, 'popular')}
-          className="field w-auto py-2 text-xs"
+          className="field w-48 py-2 text-xs"
         >
           {SORTS.map((item) => (
             <option key={item.id} value={item.id}>{item.label}</option>
@@ -78,7 +78,7 @@ export function CollectionPage() {
       </div>
 
       {products.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 items-stretch gap-x-4 gap-y-12 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

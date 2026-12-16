@@ -9,9 +9,9 @@ export function ProductCard({ product }) {
   const discount = savingsPercent(product);
 
   return (
-    <article className="flex min-w-0 flex-col">
+    <article className="flex h-full min-w-0 flex-col">
       <div className="plate case relative overflow-hidden">
-        <Link to={`/piece/${product.slug}`} className="block aspect-[4/5] overflow-hidden">
+        <Link to={`/piece/${product.slug}`} className="block aspect-square overflow-hidden sm:aspect-[4/5]">
           <img
             src={product.image}
             alt={product.name}
@@ -51,7 +51,7 @@ export function ProductCard({ product }) {
           <span aria-hidden="true">·</span>
           <span>{product.reviews} notes</span>
         </p>
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-gold-400/20 pt-3">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-gold-400/20 pt-3">
           <p>
             <span className="font-serif text-2xl text-cream-50">{formatINR(product.price)}</span>
             {product.originalPrice > product.price && (

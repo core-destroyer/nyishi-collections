@@ -41,7 +41,7 @@ export function Layout() {
       </a>
       <ScrollToTop />
       <Header />
-      <main id="main" key={location.pathname} className="page-enter flex-1">
+      <main id="main" key={location.pathname} className="page-enter flex-1 pb-24 lg:pb-0">
         <Outlet />
       </main>
       <Footer />

@@ -141,7 +141,7 @@ export function Header() {
             value={query}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search hasuli, earrings, art"
-            className="field"
+            className="field w-full"
             autoFocus
           />
         </form>
