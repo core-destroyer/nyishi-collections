@@ -139,7 +139,7 @@ export function CartDrawer() {
                   value={inputCoupon}
                   onChange={(event) => setInputCoupon(event.target.value)}
                   placeholder="NYISHI10"
-                  className="field py-2 pl-8 text-xs uppercase"
+                  className="field w-full py-2 pl-8 text-xs uppercase"
                   spellCheck={false}
                 />
               </label>

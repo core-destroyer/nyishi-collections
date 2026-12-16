@@ -94,7 +94,7 @@ export function HomePage() {
             </Link>
           </div>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 items-stretch gap-x-4 gap-y-10 lg:grid-cols-4">
           {cases.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

@@ -19,7 +19,7 @@ function Field({ label, className = '', ...props }) {
   return (
     <label className={`block text-xs ${className}`}>
       <span className="mb-1.5 block tracking-[0.16em] uppercase text-cream-300">{label}</span>
-      <input {...props} className="field" />
+      <input {...props} className="field w-full" />
     </label>
   );
 }
@@ -105,7 +105,7 @@ export function CheckoutPage() {
         <div className="rule mt-5" />
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream-300">
           {demo
-            ? 'This places a demonstration order. Nothing is charged, and no payment leaves this browser. Add VITE_RAZORPAY_KEY_ID and the API base later to open a live Razorpay checkout on this same screen.'
+            ? 'This is a demonstration. Nothing is charged, and the atelier is not paid. When Razorpay is linked, this same button opens the real payment window.'
             : 'You will confirm the payment in Razorpay. UPI, cards, and netbanking are handled there.'}
         </p>
 
@@ -115,8 +115,8 @@ export function CheckoutPage() {
             <Field label="Phone" name="phone" required type="tel" inputMode="numeric" autoComplete="tel" pattern="[0-9]{10}" placeholder="10-digit mobile" value={form.phone} onChange={update} />
             <Field label="Email" name="email" required type="email" autoComplete="email" className="sm:col-span-2" value={form.email} onChange={update} />
             <Field label="Street address" name="address" required autoComplete="street-address" className="sm:col-span-2" value={form.address} onChange={update} />
-            <Field label="City" name="city" required autoComplete="address-level2" value={form.city} onChange={update} />
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:col-span-2 sm:grid-cols-3">
+              <Field label="City" name="city" required autoComplete="address-level2" value={form.city} onChange={update} />
               <Field label="State" name="state" required autoComplete="address-level1" value={form.state} onChange={update} />
               <Field label="PIN" name="pincode" required inputMode="numeric" autoComplete="postal-code" pattern="[0-9]{6}" value={form.pincode} onChange={update} />
             </div>
