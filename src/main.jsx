@@ -18,7 +18,7 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="min-h-screen bg-ink-950 text-cream-100 flex items-center justify-center px-6">
+        <div className="min-h-screen bg-paper text-ink-950 flex items-center justify-center px-6">
           <div className="max-w-md">
             <p className="eyebrow">The gallery paused</p>
             <h1 className="mt-3 font-serif text-4xl">This page could not be opened</h1>

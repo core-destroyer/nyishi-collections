@@ -77,7 +77,7 @@ export async function placeOrder({ amount, customer, description }) {
       mode: 'demo',
       orderId,
       paymentId: null,
-      message: 'Demonstration only. Nothing was charged. Razorpay will take payment once the API keys are linked.',
+      message: 'Demonstration only. Nothing was charged. Razorpay will take payment here once it is linked.',
     };
   }
 

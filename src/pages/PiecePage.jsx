@@ -56,7 +56,7 @@ export function PiecePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <p className="text-xs uppercase tracking-[0.18em] text-cream-300">
+      <p className="text-xs uppercase tracking-[0.18em] text-ink-700">
         <Link to="/collection" className="hover:text-gold-200">Collection</Link>
         <span className="px-2">/</span>
         <Link to={`/collection?category=${product.category}`} className="hover:text-gold-200">
@@ -67,7 +67,7 @@ export function PiecePage() {
       <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
         <div>
           <div className="plate case overflow-hidden">
-            <img src={shown} alt={product.name} className="aspect-square w-full object-cover" />
+            <img src={shown} alt={product.name} className="h-[36vh] w-full object-cover sm:h-auto sm:aspect-square" />
           </div>
           {product.secondaryImage && (
             <div className="mt-3 flex gap-3">
@@ -97,9 +97,9 @@ export function PiecePage() {
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <p className="font-serif text-4xl">{formatINR(product.price)}</p>
             {discount > 0 && (
-              <p className="text-sm text-cream-500 line-through">{formatINR(product.originalPrice)}</p>
+              <p className="text-sm text-ink-700 line-through">{formatINR(product.originalPrice)}</p>
             )}
-            <p className="inline-flex items-center gap-1 text-sm text-cream-300">
+            <p className="inline-flex items-center gap-1 text-sm text-ink-700">
               <Star size={14} className="text-gold-200" fill="currentColor" />
               {product.rating}
               <span>({product.reviews})</span>
@@ -108,7 +108,7 @@ export function PiecePage() {
           <p className="mt-2 text-xs uppercase tracking-[0.16em] text-gold-200">
             {product.inStock ? 'Ready to dispatch' : 'Sold out'} · Inclusive of taxes
           </p>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-cream-300">{product.description}</p>
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink-700">{product.description}</p>
 
           <dl className="mt-6 divide-y divide-gold-400/20 border border-gold-400/25 text-sm">
             {[
@@ -119,7 +119,7 @@ export function PiecePage() {
               ['Care', CARE_TIP],
             ].map(([label, value]) => (
               <div key={label} className="grid grid-cols-[7rem_1fr] gap-3 px-4 py-3">
-                <dt className="text-cream-500">{label}</dt>
+                <dt className="text-ink-700">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
@@ -161,13 +161,13 @@ export function PiecePage() {
             href={whatsappLink(`Hello Nyishi Collections! I'm interested in ${product.name} (${formatINR(product.price)}).`)}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-2 text-sm text-cream-300 hover:text-cream-50"
+            className="mt-3 inline-flex items-center gap-2 text-sm text-ink-700 hover:text-gold-600"
           >
             <MessageCircle size={16} className="text-gold-200" />
             Enquire on WhatsApp
           </a>
 
-          <ul className="mt-8 grid grid-cols-3 gap-3 border-t border-gold-400/20 pt-5 text-center text-[10px] uppercase tracking-[0.14em] text-cream-300">
+          <ul className="mt-8 grid grid-cols-3 gap-3 border-t border-gold-400/20 pt-5 text-center text-[10px] uppercase tracking-[0.14em] text-ink-700">
             <li className="flex flex-col items-center gap-1"><ShieldCheck size={16} className="text-gold-200" /> Genuine brass</li>
             <li className="flex flex-col items-center gap-1"><Truck size={16} className="text-gold-200" /> Free over ₹1,999</li>
             <li className="flex flex-col items-center gap-1"><RefreshCw size={16} className="text-gold-200" /> 7-day return</li>

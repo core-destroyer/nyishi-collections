@@ -15,14 +15,14 @@ export function WishlistPage() {
       <h1 className="mt-3 font-serif text-5xl">Wishlist</h1>
       <div className="rule mt-5" />
       {pieces.length > 0 ? (
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 items-stretch gap-x-4 gap-y-12 lg:grid-cols-4">
           {pieces.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
         <div className="mt-12 max-w-md">
-          <p className="text-cream-300">Nothing is saved yet. Mark a heart on a piece and it will wait here, in this browser.</p>
+          <p className="text-ink-700">Nothing is saved yet. Mark a heart on a piece and it will wait here, in this browser.</p>
           <Link to="/collection" className="btn-gold mt-8">Browse the collection</Link>
         </div>
       )}

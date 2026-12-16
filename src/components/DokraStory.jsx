@@ -40,10 +40,10 @@ export function DokraStory({ compact = false }) {
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CRAFT_STEPS.map((item, index) => (
             <Reveal key={item.step} delay={index * 80}>
-              <li className="border border-gold-400/25 bg-ink-900 p-6">
+              <li className="border border-gold-400/25 bg-paper-100 p-6">
                 <p className="font-serif text-4xl text-gold-400/80">{item.step}</p>
                 <h3 className="mt-3 font-serif text-2xl">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream-300">{item.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-700">{item.desc}</p>
               </li>
             </Reveal>
           ))}
@@ -51,10 +51,10 @@ export function DokraStory({ compact = false }) {
 
         {!compact && (
           <Reveal>
-            <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-gold-400/30 bg-ink-800 px-6 py-8 sm:flex-row sm:items-center sm:px-8">
+            <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-gold-400/30 bg-paper-200 px-6 py-8 sm:flex-row sm:items-center sm:px-8">
               <div>
                 <h3 className="font-serif text-3xl">The purchase reaches the guild</h3>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream-300">
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-700">
                   Orders support tribal artisan families in Bengal and Jharkhand and keep a generational craft in practice.
                 </p>
               </div>

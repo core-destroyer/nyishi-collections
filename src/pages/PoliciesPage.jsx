@@ -37,14 +37,14 @@ export function PoliciesPage() {
       <p className="eyebrow">Atelier</p>
       <h1 className="mt-3 font-serif text-5xl">Care & policies</h1>
       <div className="rule mt-5" />
-      <p className="mt-4 text-sm text-cream-300">
+      <p className="mt-4 text-sm text-ink-700">
         {ADDRESS}. {PHONE_DISPLAY}. <a className="text-gold-200" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
       <div className="mt-12 space-y-12">
         {SECTIONS.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-32 border-t border-gold-400/20 pt-8">
             <h2 className="font-serif text-3xl">{section.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-cream-300">{section.body}</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-700">{section.body}</p>
           </section>
         ))}
       </div>

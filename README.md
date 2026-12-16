@@ -14,22 +14,23 @@ Vite, React 18, React Router 7, and Tailwind 3. The shop is a static build. Expr
 
 ## Look
 
-Night museum: warm black, cream type, thin gold lines, pieces in a soft pool of light.
+Vintage paper and antique gold. The page is cream, the type is warm brown, and the metal is brass. Do not turn the background black.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `ink-950` | `#0C0B0A` | Page background |
-| `ink-900` | `#141210` | Panels |
-| `cream-50` / `cream-100` | `#F7F3EC` / `#F4EFE6` | Text |
-| `cream-300` | `#C4B8A5` | Secondary text |
-| `gold-200` | `#E4C98A` | Small labels |
-| `gold-400` | `#C6A15A` | Lines and the gold button |
+| `paper` | `#FBF6EE` | Page |
+| `paper-100` | `#F3E6D3` | Panels, footer, bag |
+| `paper-200` | `#E7D3B4` | Deeper paper blocks |
+| `ink-950` | `#2A2118` | Headings and body |
+| `ink-700` | `#6E5C48` | Secondary text |
+| `gold-200` | `#7A5624` | Labels on cream |
+| `gold-400` | `#C4A35A` | Lines and the gold button |
 
 Headings are Cormorant Garamond. Body is Inter. Both load from `index.html`.
 
-Reuse the classes in `src/index.css` instead of inventing a second style: `eyebrow`, `rule`, `gold-link`, `case`, `plate`, `field`, `btn-gold`, `btn-line`, `reveal`. `Reveal` fades a block in on scroll and does nothing when the visitor prefers reduced motion. Do not disable page zoom.
+Reuse the classes in `src/index.css`: `eyebrow`, `rule`, `gold-link`, `case`, `plate`, `field`, `btn-gold`, `btn-line`, `reveal`, `arrive`, `kenburns`, `card-lift`. `arrive` plays as the hero loads. `kenburns` slowly scales a photograph. `card-lift` raises a piece on hover. `Reveal` fades a block in on scroll. All of these stop when the visitor prefers reduced motion. Do not disable page zoom.
 
-The logo is gold line art on white (`src/assets/logo.jpg`, also `public/logo.jpg` for the favicon). `BrandMark` sits it on a cream plate. Do not invert the JPEG.
+The logo is a transparent PNG (`src/assets/logo.png`, also `public/logo.png`). The white field has been removed. Do not put it back on a white rectangle, and do not swap in the old JPEG.
 
 Product photos are Unsplash stand-ins. Replace `image` and `secondaryImage` on the product when real photographs exist. Keep them as HTTPS URLs. Do not commit large video or image files into the repo. The FTP deploy uploads the whole `dist/` folder.
 
