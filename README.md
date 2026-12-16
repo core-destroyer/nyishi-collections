@@ -1,65 +1,140 @@
-# Nyishi Collections (nyishicollections.com)
+# Nyishi Collections
 
-A high-performance, mobile-first e-commerce web platform for **Nyishi Collections**, specializing in handcrafted **Dhokra (Dokra) brass jewelry, lost-wax figurines, and Indian tribal artifacts**.
+Shop for hand-cast Dokra brass jewellery and tribal art. The public site is [nyishicollections.com](https://nyishicollections.com). The source of the live deploy is [core-destroyer/nyishi-collections](https://github.com/core-destroyer/nyishi-collections) on `main`.
 
-Inspired by the clean, luxury craft aesthetic of **Miharu.in**.
+This file is the map for a later change. Read it before editing. Keep the night-museum look, the routes, and the Razorpay seam. Do not rebuild the stack.
 
----
+## Stack
 
-## 🌟 Key Features
+Vite, React 18, React Router 7, and Tailwind 3. The shop is a static build. Express in `server.js` is only the payment API, and MilesWeb does not run it.
 
-1. **Brand Identity & Theme:**
-   - Incorporates your custom **Nyishi Collections** feather logo.
-   - Luxury heritage color palette (`#C5A059` warm gold, `#FAF8F5` sand/ivory, and `#231F1C` charcoal).
-   - High-end typography pairing: *Cormorant Garamond* serif headings + *Inter* body.
+`vite.config.js` sets `base: '/'`. Leave it. Relative asset paths break when someone refreshes `/piece/...`.
 
-2. **Mobile-First Native App Experience:**
-   - **Sticky Bottom Navigation Bar:** Quick access to Home, Shop, Wishlist, Bag, and WhatsApp Chat.
-   - **Horizontal Category Pills:** Smooth horizontal scrolling through Dokra Necklaces, Tribal Earrings, Bangles, and Art.
-   - **Miharu-Style Image Flip:** Hover / touch flip to view product details and model shots.
-   - **Slide-out Cart Drawer:** Dynamic free shipping progress bar, instant coupon application (`NYISHI10`).
+`public/.htaccess` is copied into `dist/` and tells Apache to serve `index.html` for unknown paths. MilesWeb needs that file. Do not delete it when adding a page.
 
-3. **Payment Gateway Integrations:**
-   - **Razorpay Standard SDK:** Instant UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, NetBanking.
-   - **PayU India:** SHA-512 cryptographic hash generation & reverse response verification.
-   - **Cash on Delivery (COD):** Domestic order handling.
+## Look
 
-4. **Storytelling & Authenticity:**
-   - Dedicated **4,000-Year Dokra Craft Story** section detailing the ancient lost-wax casting technique.
-   - Fair-trade artisan empowerment and material care instructions.
+Night museum: warm black, cream type, thin gold lines, pieces in a soft pool of light.
 
----
+| Token | Hex | Use |
+| --- | --- | --- |
+| `ink-950` | `#0C0B0A` | Page background |
+| `ink-900` | `#141210` | Panels |
+| `cream-50` / `cream-100` | `#F7F3EC` / `#F4EFE6` | Text |
+| `cream-300` | `#C4B8A5` | Secondary text |
+| `gold-200` | `#E4C98A` | Small labels |
+| `gold-400` | `#C6A15A` | Lines and the gold button |
 
-## 🚀 Running Locally
+Headings are Cormorant Garamond. Body is Inter. Both load from `index.html`.
 
-### 1. Install Dependencies
-```bash
-npm install
-```
+Reuse the classes in `src/index.css` instead of inventing a second style: `eyebrow`, `rule`, `gold-link`, `case`, `plate`, `field`, `btn-gold`, `btn-line`, `reveal`. `Reveal` fades a block in on scroll and does nothing when the visitor prefers reduced motion. Do not disable page zoom.
 
-### 2. Configure Environment Keys (Optional for live payments)
-Copy `.env.example` to `.env` and insert your Razorpay / PayU credentials:
+The logo is gold line art on white (`src/assets/logo.jpg`, also `public/logo.jpg` for the favicon). `BrandMark` sits it on a cream plate. Do not invert the JPEG.
+
+Product photos are Unsplash stand-ins. Replace `image` and `secondaryImage` on the product when real photographs exist. Keep them as HTTPS URLs. Do not commit large video or image files into the repo. The FTP deploy uploads the whole `dist/` folder.
+
+## Routes
+
+Defined in `src/App.jsx`. `Layout` wraps every page with the header, footer, mobile bar, and bag drawer.
+
+| Path | File | What it is |
+| --- | --- | --- |
+| `/` | `src/pages/HomePage.jsx` | Hero, rooms, four pieces, craft teaser |
+| `/collection` | `src/pages/CollectionPage.jsx` | Grid. Query keys: `category`, `q`, `sort` |
+| `/piece/:slug` | `src/pages/PiecePage.jsx` | One work |
+| `/story` | `src/pages/StoryPage.jsx` | Dokra essay. Copy lives in `src/components/DokraStory.jsx` |
+| `/wishlist` | `src/pages/WishlistPage.jsx` | Saved pieces |
+| `/checkout` | `src/pages/CheckoutPage.jsx` | Address and Razorpay |
+| `/policies` | `src/pages/PoliciesPage.jsx` | Shipping, returns, care, privacy, terms. Hash links: `#shipping`, `#returns`, `#care`, `#privacy`, `#terms` |
+
+`sort` accepts `popular` (catalog order), `rating`, `price-low`, `price-high`.
+
+## Where to make a small change
+
+**Add or edit a piece.** Edit the `PRODUCTS` array in `src/data/products.js`. Each object needs a unique numeric `id`, a unique `slug`, a `category` id from `CATEGORIES`, `price`, `originalPrice`, `rating`, `reviews`, `tag`, `image`, `secondaryImage`, `description`, `material`, `craft`, `origin`, `weight`, and `inStock`. The piece URL is `/piece/<slug>`. Do not rename a slug that may already have been shared. Home shows the first four products, and the hero features `PRODUCTS[0]`.
+
+**Add a category.** Add it to `CATEGORIES` in the same file. Use a new `id` and point products at it. Header links are the `LINKS` array in `src/components/Header.jsx`. Footer and the home “rooms” row read `CATEGORIES` themselves.
+
+**Contact, phone, email, WhatsApp.** Edit `src/data/site.js` only. The header, footer, mobile chat button, and the enquire link on a piece all call `whatsappLink()`.
+
+**Bag, coupon, shipping.** Logic is `src/context/CartContext.jsx`. The drawer is `src/components/CartDrawer.jsx`.
+
+- Coupon `NYISHI10` takes 10% off.
+- Shipping is free at ₹1,999 and above. Otherwise it is ₹99. An empty bag ships at ₹0.
+- The bag is saved in `localStorage` under `nyishi_cart`. The wishlist is `nyishi_wishlist`.
+- `addToCart(product, quantity)` opens the drawer. Pass `{ open: false }` when sending the visitor straight to checkout.
+
+**Policies and the craft story.** `src/pages/PoliciesPage.jsx` and `CRAFT_STEPS` in `src/components/DokraStory.jsx`. The care sentence shared with the piece page is `CARE_TIP` in `src/data/site.js`.
+
+**Page title.** Call `usePageMeta(title, description)` from `src/lib/usePageMeta.js` at the top of the page component.
+
+## Razorpay
+
+Checkout always offers Razorpay. The behaviour is decided in `src/lib/razorpay.js`.
+
+- No `VITE_RAZORPAY_KEY_ID`: the button places a **demonstration** order. The success screen says nothing was charged. No request is sent to Razorpay.
+- Key set, no `VITE_API_BASE`: Checkout.js opens with that public key. The order is not created on the server.
+- Key and `VITE_API_BASE` both set: the page `POST`s `/api/razorpay/create-order`, opens Checkout with the returned order id, then `POST`s `/api/razorpay/verify-payment`.
+
+Those two routes are in `server.js`. The Razorpay secret is `RAZORPAY_KEY_SECRET`. Never put the secret in a `VITE_` variable. Vite inlines `VITE_` values into the browser bundle.
+
+`server.js` also has PayU hash routes. The shop UI does not call them. Leave them until someone asks for PayU.
+
+Copy `.env.example` to `.env` for local keys. `.env` is gitignored.
+
 ```bash
 cp .env.example .env
+npm run dev          # shop on http://localhost:3000
+npm run server       # API on http://localhost:5000
 ```
 
-### 3. Start Frontend Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+The dev server proxies `/api` to port 5000.
 
-### 4. Start Fullstack / API Server
-```bash
-npm run server
-```
-Runs the Express backend on [http://localhost:5000](http://localhost:5000) for payment signature verification.
+A key in a local `.env` is not enough for the live site. GitHub Actions runs `npm run build` with no `.env`. To put a live key on MilesWeb, add `VITE_RAZORPAY_KEY_ID` and `VITE_API_BASE` to the build step in `.github/workflows/deploy.yml` from GitHub Actions secrets, then push `main`. The Express server still has to be hosted somewhere MilesWeb can reach, and `VITE_API_BASE` must be that origin with no trailing slash. Until both exist, leave the variables empty so checkout stays an honest demonstration.
 
----
-
-## 📦 Building for Production
+## Commands
 
 ```bash
-npm run build
+npm install
+npm run dev       # http://localhost:3000
+npm run server    # http://localhost:5000
+npm run build     # writes dist/
+npm run preview   # serves dist/
 ```
-Creates an optimized static bundle in the `dist/` directory ready for deployment to **MilesWeb** or **Vercel**.
+
+There is no test runner. After a shop change, run `npm run build`, open the preview, and walk home → a piece → bag → checkout. A demonstration checkout must show “Order noted” and the sentence that nothing was charged.
+
+Node 20 is what the deploy workflow uses.
+
+## Deploy
+
+Pushing `main` on `core-destroyer/nyishi-collections` runs `.github/workflows/deploy.yml`. The workflow also runs every five minutes from `main`. It installs with `npm ci`, builds, and uploads **the contents of `dist/`** to MilesWeb over FTP.
+
+GitHub Actions secrets:
+
+| Secret | Purpose |
+| --- | --- |
+| `FTP_SERVER` | MilesWeb FTP host. If this is empty, the workflow builds and skips the upload. |
+| `FTP_USERNAME` | FTP user |
+| `FTP_PASSWORD` | FTP password |
+| `FTP_SERVER_DIR` | Optional. Defaults to `public_html/` |
+
+Only `dist/` is uploaded. `server.js`, this README, and the repo-root `index.php` do not go to the site. `index.php` only redirects a local folder to `dist/` and can be ignored for the live host.
+
+Write access to `core-destroyer/nyishi-collections` is required. A fork does not deploy the live site. If a push to `origin` returns 403, the account is not a collaborator. Put the commit on a fork and have the owner pull it into `main`:
+
+```bash
+git pull https://github.com/vipulmyzenmoney-maker/nyishi-collections.git main
+git push origin main
+```
+
+That owner push is what MilesWeb receives.
+
+## Guardrails for a small edit
+
+- Match the files above. Do not add another framework, a CSS library, or a new payment provider in the UI.
+- Keep prices in rupees, shipping at ₹1,999 / ₹99, and coupon `NYISHI10` unless the owner asks.
+- A new page needs a route in `src/App.jsx` and a real link. Do not leave `href="#"`.
+- Do not claim a payment succeeded when `VITE_RAZORPAY_KEY_ID` is empty.
+- Do not print secrets, FTP passwords, or `RAZORPAY_KEY_SECRET` into the client, the README, or a commit.
+- After the edit, `npm run build` must pass before the push to `main`.
