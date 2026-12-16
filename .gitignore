@@ -25,3 +25,4 @@ Thumbs.db
 dist/
 dist-ssr/
 *.local
+*.zip
