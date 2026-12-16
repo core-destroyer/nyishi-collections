@@ -49,7 +49,7 @@ export function HomePage() {
             </dl>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="hero-panel lg:col-span-5">
             <Link to={`/piece/${featured.slug}`} className="plate case group block overflow-hidden">
               <img
                 src={featured.image}
@@ -72,7 +72,7 @@ export function HomePage() {
             <Link
               key={category.id}
               to={`/collection?category=${category.id}`}
-              className="border-b border-gold-400/20 px-6 py-8 transition hover:bg-paper-100 sm:border-r"
+              className="room border-b border-gold-400/20 px-6 py-8 sm:border-r"
             >
               <p className="eyebrow">Room</p>
               <h2 className="mt-2 font-serif text-3xl">{category.name}</h2>
@@ -95,8 +95,8 @@ export function HomePage() {
           </div>
         </Reveal>
         <div className="mt-10 grid grid-cols-2 items-stretch gap-x-4 gap-y-10 lg:grid-cols-4">
-          {cases.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {cases.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       </section>

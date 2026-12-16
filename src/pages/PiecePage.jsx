@@ -67,7 +67,7 @@ export function PiecePage() {
       <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
         <div>
           <div className="plate case overflow-hidden">
-            <img src={shown} alt={product.name} className="h-[36vh] w-full object-cover sm:h-auto sm:aspect-square" />
+            <img key={shown} src={shown} alt={product.name} className="photo-swap h-[36vh] w-full object-cover sm:h-auto sm:aspect-square" />
           </div>
           {product.secondaryImage && (
             <div className="mt-3 flex gap-3">
@@ -179,8 +179,8 @@ export function PiecePage() {
         <section className="mt-16 border-t border-gold-400/20 pt-12">
           <h2 className="font-serif text-4xl">Beside it in the case</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-3">
-            {related.map((item) => (
-              <ProductCard key={item.id} product={item} />
+            {related.map((item, index) => (
+              <ProductCard key={item.id} product={item} index={index} />
             ))}
           </div>
         </section>

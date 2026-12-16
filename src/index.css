@@ -156,7 +156,11 @@ body::before {
   inset: 0;
   background: linear-gradient(110deg, transparent 32%, rgba(255, 248, 230, 0.7) 50%, transparent 68%);
   transform: translateX(-130%);
-  animation: sheen 2.8s ease-in-out infinite;
+  animation: sheen 1.15s ease 0.45s 1 both;
+}
+
+.btn-gold:hover::after {
+  animation: sheen 0.85s ease;
 }
 
 .btn-gold:hover {
@@ -181,15 +185,130 @@ body::before {
 }
 
 .card-lift {
-  transition: transform 0.45s ease;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .card-lift:hover {
-  transform: translateY(-8px);
+  transform: translateY(-10px);
+}
+
+.card-lift img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-lift:hover img {
+  transform: scale(1.07);
 }
 
 .kenburns {
-  animation: ken 14s ease-in-out infinite alternate;
+  animation: ken 7s ease-in-out infinite alternate;
+}
+
+.hero-panel {
+  animation: panel 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+.photo-in {
+  animation: unmask 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.photo-swap {
+  animation: fade-photo 0.5s ease;
+}
+
+.room {
+  transition: background 0.4s ease;
+}
+
+.room h2 {
+  transition: transform 0.45s ease, color 0.35s ease;
+}
+
+.room:hover {
+  background: #f3e6d3;
+}
+
+.room:hover h2 {
+  transform: translateX(8px);
+  color: #7a5624;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.route-veil {
+  position: fixed;
+  z-index: 35;
+  inset: 0;
+  pointer-events: none;
+  background: #f3e6d3;
+  animation: veil 0.7s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.route-veil::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #c4a35a;
+}
+
+.scroll-gold {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  background: #c4a35a;
+  pointer-events: none;
+}
+
+.brand-row {
+  transition: height 0.4s ease;
+}
+
+header.is-slim .brand-row {
+  height: 4.25rem;
+}
+
+.count-pop {
+  animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.heart-on {
+  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.menu-item {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.nav-pip {
+  margin-top: 3px;
+  height: 2px;
+  width: 16px;
+  background: #c4a35a;
+  transform-origin: center;
+  animation: draw 0.35s ease;
+}
+
+.drawer-shade {
+  animation: shade 0.4s ease;
 }
 
 .arrive > * {
@@ -223,7 +342,7 @@ body::before {
 }
 
 .page-enter {
-  animation: rise 0.7s ease;
+  animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .drawer-panel {
@@ -253,7 +372,43 @@ body::before {
 
 @keyframes ken {
   from { transform: scale(1); }
-  to { transform: scale(1.08); }
+  to { transform: scale(1.14); }
+}
+
+@keyframes panel {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes unmask {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes fade-photo {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes veil {
+  from { transform: translateY(0); }
+  to { transform: translateY(-101%); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes sheen {
@@ -289,11 +444,25 @@ body::before {
   .arrive > *,
   .kenburns,
   .card-lift,
+  .card-lift img,
+  .hero-panel,
+  .photo-in,
+  .photo-swap,
+  .marquee-track,
+  .route-veil,
+  .count-pop,
+  .heart-on,
+  .menu-item,
+  .nav-pip,
+  .drawer-shade,
   .btn-gold::after,
   .plate::before,
-  .plate::after {
+  .plate::after,
+  .room h2,
+  .brand-row {
     opacity: 1;
     transform: none;
+    clip-path: none;
     animation: none;
     transition: none;
   }

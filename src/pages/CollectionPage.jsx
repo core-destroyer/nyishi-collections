@@ -79,8 +79,8 @@ export function CollectionPage() {
 
       {products.length > 0 ? (
         <div className="mt-8 grid grid-cols-2 items-stretch gap-x-4 gap-y-12 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       ) : (

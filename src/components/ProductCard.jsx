@@ -1,21 +1,26 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Star } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatINR, savingsPercent } from '../data/products';
 
-export function ProductCard({ product }) {
+export function ProductCard({ product, index = 0 }) {
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
   const saved = isInWishlist(product.id);
   const discount = savingsPercent(product);
+  const [heartPulse, setHeartPulse] = useState(false);
 
   return (
     <article className="card-lift flex h-full min-w-0 flex-col">
-      <div className="plate case relative overflow-hidden">
+      <div
+        className="plate case photo-in relative overflow-hidden"
+        style={{ animationDelay: `${Math.min(index, 7) * 80}ms` }}
+      >
         <Link to={`/piece/${product.slug}`} className="block aspect-square overflow-hidden sm:aspect-[4/5]">
           <img
             src={product.image}
             alt={product.name}
-            className="h-full w-full object-cover transition duration-700 hover:scale-105"
+            className="h-full w-full object-cover"
             loading="lazy"
           />
         </Link>
@@ -31,12 +36,20 @@ export function ProductCard({ product }) {
         )}
         <button
           type="button"
-          onClick={() => toggleWishlist(product)}
+          onClick={() => {
+            toggleWishlist(product);
+            setHeartPulse(true);
+          }}
           className="absolute bottom-3 right-3 bg-paper p-2 text-ink-950"
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name}`}
           aria-pressed={saved}
         >
-          <Heart size={16} fill={saved ? 'currentColor' : 'none'} />
+          <Heart
+            size={16}
+            className={heartPulse ? 'heart-on' : ''}
+            onAnimationEnd={() => setHeartPulse(false)}
+            fill={saved ? 'currentColor' : 'none'}
+          />
         </button>
       </div>
 

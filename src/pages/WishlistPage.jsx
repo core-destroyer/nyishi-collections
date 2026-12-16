@@ -16,8 +16,8 @@ export function WishlistPage() {
       <div className="rule mt-5" />
       {pieces.length > 0 ? (
         <div className="mt-10 grid grid-cols-2 items-stretch gap-x-4 gap-y-12 lg:grid-cols-4">
-          {pieces.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {pieces.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       ) : (

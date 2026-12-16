@@ -55,7 +55,7 @@ export function CartDrawer() {
     <div className="fixed inset-0 z-50">
       <button
         type="button"
-        className="absolute inset-0 bg-[#2A2118]/35"
+        className="drawer-shade absolute inset-0 bg-[#2A2118]/35"
         aria-label="Close bag"
         onClick={() => setIsCartOpen(false)}
       />
