@@ -32,10 +32,10 @@ export function Layout() {
   }, [location.pathname, setIsCartOpen]);
 
   return (
-    <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-ink-950 text-cream-100">
+    <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-paper text-ink-950">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-cream-50 focus:px-4 focus:py-2 focus:text-ink-950"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-paper focus:px-4 focus:py-2 focus:text-ink-950"
       >
         Skip to content
       </a>

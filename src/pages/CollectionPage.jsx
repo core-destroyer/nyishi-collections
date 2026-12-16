@@ -39,7 +39,7 @@ export function CollectionPage() {
       <p className="eyebrow">The collection</p>
       <h1 className="mt-3 font-serif text-5xl sm:text-6xl">{categoryName}</h1>
       <div className="rule mt-5" />
-      <p className="mt-4 text-sm text-cream-300">
+      <p className="mt-4 text-sm text-ink-700">
         {products.length} {products.length === 1 ? 'piece' : 'pieces'}
         {query ? <> for “{query}”</> : null}
       </p>
@@ -53,7 +53,7 @@ export function CollectionPage() {
               type="button"
               onClick={() => update('category', item.id, 'all')}
               className={`shrink-0 border px-4 py-2 text-[11px] uppercase tracking-[0.16em] ${
-                selected ? 'border-gold-400 bg-gold-400 text-ink-950' : 'border-gold-400/30 text-cream-100'
+                selected ? 'border-gold-400 bg-gold-400 text-ink-950' : 'border-gold-400/30 text-ink-950'
               }`}
               aria-pressed={selected}
             >
@@ -63,7 +63,7 @@ export function CollectionPage() {
         })}
       </div>
 
-      <div className="mt-6 flex items-center justify-end gap-3 text-xs text-cream-300">
+      <div className="mt-6 flex items-center justify-end gap-3 text-xs text-ink-700">
         <label htmlFor="sort">Sort</label>
         <select
           id="sort"
@@ -86,7 +86,7 @@ export function CollectionPage() {
       ) : (
         <div className="mt-12 border border-gold-400/25 px-6 py-16 text-center">
           <h2 className="font-serif text-4xl">Nothing in this case</h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm text-cream-300">
+          <p className="mx-auto mt-3 max-w-sm text-sm text-ink-700">
             Try another word, or return to the full collection.
           </p>
           <Link to="/collection" className="btn-gold mt-6">View all pieces</Link>

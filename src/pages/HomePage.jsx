@@ -18,13 +18,13 @@ export function HomePage() {
     <>
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
-          <div className="lg:col-span-7">
+          <div className="arrive lg:col-span-7">
             <p className="eyebrow">Authentic tribal Dokra</p>
-            <h1 className="mt-4 font-serif text-5xl leading-[0.95] text-cream-50 sm:text-7xl">
+            <h1 className="mt-4 font-serif text-5xl leading-[0.95] text-ink-950 sm:text-7xl">
               Wear 4,000 years of <span className="italic text-gold-200">timeless heritage</span>
             </h1>
             <div className="rule mt-6" />
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-cream-300 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
               Each Nyishi piece is hand-cast in brass by the lost-wax method. No two are identical. The curve still carries the artisan’s hand.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -33,17 +33,17 @@ export function HomePage() {
               </Link>
               <Link to="/story" className="btn-line">The Dokra story</Link>
             </div>
-            <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-gold-400/20 pt-6 text-[10px] uppercase tracking-[0.12em] text-cream-300 sm:text-[11px]">
+            <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-gold-400/20 pt-6 text-[10px] uppercase tracking-[0.12em] text-ink-700 sm:text-[11px]">
               <div className="min-w-0">
-                <dt className="text-cream-50">Lost-wax</dt>
+                <dt className="text-ink-950">Lost-wax</dt>
                 <dd className="mt-1 normal-case tracking-normal">Cast, not stamped</dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-cream-50">Fair trade</dt>
+                <dt className="text-ink-950">Fair trade</dt>
                 <dd className="mt-1 normal-case tracking-normal">Artisan guilds</dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-cream-50">Checkout</dt>
+                <dt className="text-ink-950">Checkout</dt>
                 <dd className="mt-1 normal-case tracking-normal">Razorpay demo</dd>
               </div>
             </dl>
@@ -54,9 +54,9 @@ export function HomePage() {
               <img
                 src={featured.image}
                 alt={featured.name}
-                className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                className="kenburns aspect-[4/5] w-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink-950 via-ink-950/80 to-transparent p-6">
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-paper via-paper/90 to-transparent p-6">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-gold-200">{featured.tag}</p>
                 <h2 className="mt-1 font-serif text-3xl">{featured.name}</h2>
                 <p className="mt-2 font-serif text-2xl text-gold-200">{formatINR(featured.price)}</p>
@@ -72,7 +72,7 @@ export function HomePage() {
             <Link
               key={category.id}
               to={`/collection?category=${category.id}`}
-              className="border-b border-gold-400/20 px-6 py-8 transition hover:bg-ink-900 sm:border-r"
+              className="border-b border-gold-400/20 px-6 py-8 transition hover:bg-paper-100 sm:border-r"
             >
               <p className="eyebrow">Room</p>
               <h2 className="mt-2 font-serif text-3xl">{category.name}</h2>

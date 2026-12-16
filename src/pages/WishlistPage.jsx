@@ -22,7 +22,7 @@ export function WishlistPage() {
         </div>
       ) : (
         <div className="mt-12 max-w-md">
-          <p className="text-cream-300">Nothing is saved yet. Mark a heart on a piece and it will wait here, in this browser.</p>
+          <p className="text-ink-700">Nothing is saved yet. Mark a heart on a piece and it will wait here, in this browser.</p>
           <Link to="/collection" className="btn-gold mt-8">Browse the collection</Link>
         </div>
       )}
