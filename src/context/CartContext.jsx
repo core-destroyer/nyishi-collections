@@ -22,8 +22,6 @@ export const CartProvider = ({ children }) => {
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [activeModalProduct, setActiveModalProduct] = useState(null);
   const [couponCode, setCouponCode] = useState('');
   const [discountPercent, setDiscountPercent] = useState(0);
 
@@ -35,7 +33,7 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('nyishi_wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
 
-  const addToCart = (product, quantity = 1) => {
+  const addToCart = (product, quantity = 1, options = {}) => {
     setCart((prevCart) => {
       const existing = prevCart.find((item) => item.id === product.id);
       if (existing) {
@@ -47,7 +45,7 @@ export const CartProvider = ({ children }) => {
       }
       return [...prevCart, { ...product, quantity }];
     });
-    setIsCartOpen(true);
+    if (options.open !== false) setIsCartOpen(true);
   };
 
   const removeFromCart = (id) => {
@@ -107,10 +105,6 @@ export const CartProvider = ({ children }) => {
         clearCart,
         isCartOpen,
         setIsCartOpen,
-        isCheckoutOpen,
-        setIsCheckoutOpen,
-        activeModalProduct,
-        setActiveModalProduct,
         subtotal,
         discountAmount,
         discountPercent,

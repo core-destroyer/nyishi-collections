@@ -1,74 +1,56 @@
-import React from 'react';
-import { Home, Sparkles, Heart, ShoppingBag, MessageCircle } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { Heart, Home, MessageCircle, ShoppingBag, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { whatsappLink } from '../data/site';
 
-export const MobileBottomNav = ({ onSelectCategory, onHomeClick }) => {
+function Item({ to, label, icon: Icon, count, end }) {
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) => `relative flex flex-col items-center text-[10px] tracking-wide ${isActive ? 'text-gold-200' : 'text-cream-300'}`}
+    >
+      <Icon size={18} />
+      {count > 0 && (
+        <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center bg-gold-400 text-[9px] font-semibold text-ink-950">
+          {count}
+        </span>
+      )}
+      <span className="mt-1">{label}</span>
+    </NavLink>
+  );
+}
+
+export function MobileBottomNav() {
   const { totalCartCount, wishlist, setIsCartOpen } = useCart();
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EBD9B0] py-2 px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
-      <div className="flex items-center justify-around">
-        
-        {/* Home */}
-        <button
-          onClick={onHomeClick}
-          className="flex flex-col items-center justify-center text-charcoal-700 hover:text-[#C5A059] transition"
-        >
-          <Home size={20} />
-          <span className="text-[10px] mt-1 font-medium">Home</span>
-        </button>
-
-        {/* Collections */}
-        <button
-          onClick={() => onSelectCategory('all')}
-          className="flex flex-col items-center justify-center text-charcoal-700 hover:text-[#C5A059] transition"
-        >
-          <Sparkles size={20} />
-          <span className="text-[10px] mt-1 font-medium">Shop</span>
-        </button>
-
-        {/* WhatsApp Fast Support */}
+    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-gold-400/30 bg-ink-950/95 px-4 py-2 backdrop-blur-md lg:hidden" aria-label="Mobile">
+      <div className="grid grid-cols-5 items-end justify-items-center">
+        <Item to="/" label="Home" icon={Home} end />
+        <Item to="/collection" label="Shop" icon={Sparkles} />
         <a
-          href="https://wa.me/919876543210?text=Hello%20Nyishi%20Collections!%20I%20have%20an%20enquiry."
+          href={whatsappLink('Hello Nyishi Collections! I have an enquiry.')}
           target="_blank"
           rel="noreferrer"
-          className="flex flex-col items-center justify-center text-emerald-600 hover:text-emerald-700 transition"
+          className="flex flex-col items-center text-[10px] text-cream-100"
         >
-          <div className="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md -mt-4 border-2 border-white">
-            <MessageCircle size={20} />
-          </div>
-          <span className="text-[10px] mt-0.5 font-medium text-emerald-700">Chat</span>
+          <span className="-mt-5 flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/50 bg-ink-800 text-gold-200">
+            <MessageCircle size={18} />
+          </span>
+          <span className="mt-1">Chat</span>
         </a>
-
-        {/* Wishlist */}
-        <button
-          onClick={() => onSelectCategory('all')}
-          className="flex flex-col items-center justify-center text-charcoal-700 hover:text-[#C5A059] relative transition"
-        >
-          <Heart size={20} />
-          {wishlist.length > 0 && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#C5A059] text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-              {wishlist.length}
-            </span>
-          )}
-          <span className="text-[10px] mt-1 font-medium">Wishlist</span>
-        </button>
-
-        {/* Cart */}
-        <button
-          onClick={() => setIsCartOpen(true)}
-          className="flex flex-col items-center justify-center text-charcoal-700 hover:text-[#C5A059] relative transition"
-        >
-          <ShoppingBag size={20} />
+        <Item to="/wishlist" label="Saved" icon={Heart} count={wishlist.length} />
+        <button type="button" onClick={() => setIsCartOpen(true)} className="relative flex flex-col items-center text-[10px] text-cream-300">
+          <ShoppingBag size={18} />
           {totalCartCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#231F1C] text-[#DFBE7D] text-[9px] font-bold rounded-full flex items-center justify-center">
+            <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center bg-gold-400 text-[9px] font-semibold text-ink-950">
               {totalCartCount}
             </span>
           )}
-          <span className="text-[10px] mt-1 font-medium">Bag</span>
+          <span className="mt-1">Bag</span>
         </button>
-
       </div>
-    </div>
+    </nav>
   );
-};
+}

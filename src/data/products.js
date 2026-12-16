@@ -9,6 +9,7 @@ export const CATEGORIES = [
 export const PRODUCTS = [
   {
     id: 1,
+    slug: 'mayur-dokra-statement-hasuli',
     name: 'Mayur Dokra Statement Hasuli',
     category: 'necklaces',
     price: 2499,
@@ -27,6 +28,7 @@ export const PRODUCTS = [
   },
   {
     id: 2,
+    slug: 'tribal-sun-motifs-dokra-choker',
     name: 'Tribal Sun Motifs Dokra Choker',
     category: 'necklaces',
     price: 1899,
@@ -45,6 +47,7 @@ export const PRODUCTS = [
   },
   {
     id: 3,
+    slug: 'dokra-hornbill-heritage-earrings',
     name: 'Dokra Hornbill Heritage Earrings',
     category: 'earrings',
     price: 1199,
@@ -63,6 +66,7 @@ export const PRODUCTS = [
   },
   {
     id: 4,
+    slug: 'tree-of-life-brass-pendant-chain',
     name: 'Tree of Life Brass Pendant Chain',
     category: 'necklaces',
     price: 1450,
@@ -81,6 +85,7 @@ export const PRODUCTS = [
   },
   {
     id: 5,
+    slug: 'dancing-tribal-girl-dokra-sculpture',
     name: 'Dancing Tribal Girl Dokra Sculpture',
     category: 'dokra-art',
     price: 3499,
@@ -99,6 +104,7 @@ export const PRODUCTS = [
   },
   {
     id: 6,
+    slug: 'royal-dokra-elephant-with-bell-filigree',
     name: 'Royal Dokra Elephant with Bell Filigree',
     category: 'dokra-art',
     price: 2899,
@@ -117,6 +123,7 @@ export const PRODUCTS = [
   },
   {
     id: 7,
+    slug: 'geometric-spiral-dokra-studs',
     name: 'Geometric Spiral Dokra Studs',
     category: 'earrings',
     price: 899,
@@ -135,6 +142,7 @@ export const PRODUCTS = [
   },
   {
     id: 8,
+    slug: 'adorned-dokra-tribal-open-cuff-bangle',
     name: 'Adorned Dokra Tribal Open Cuff Bangle',
     category: 'bangles',
     price: 1699,
@@ -152,3 +160,48 @@ export const PRODUCTS = [
     inStock: true
   }
 ];
+
+export function formatINR(value) {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+export function getProductBySlug(slug) {
+  return PRODUCTS.find((product) => product.slug === slug);
+}
+
+export function getProductById(id) {
+  return PRODUCTS.find((product) => product.id === id);
+}
+
+export function savingsPercent(product) {
+  if (!product.originalPrice || product.originalPrice <= product.price) return 0;
+  return Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+}
+
+export function relatedProducts(product, limit = 3) {
+  return PRODUCTS.filter((item) => item.category === product.category && item.id !== product.id).slice(0, limit);
+}
+
+export function filterProducts({ category = 'all', query = '', sort = 'popular' } = {}) {
+  const known = CATEGORIES.some((item) => item.id === category);
+  const activeCategory = known ? category : 'all';
+  const needle = query.trim().toLowerCase();
+
+  const list = PRODUCTS.filter((product) => {
+    const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
+    const haystack = [product.name, product.description, product.craft, product.material, product.origin]
+      .join(' ')
+      .toLowerCase();
+    return matchesCategory && (!needle || haystack.includes(needle));
+  });
+
+  const sorted = [...list];
+  if (sort === 'price-low') sorted.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-high') sorted.sort((a, b) => b.price - a.price);
+  else if (sort === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+  return sorted;
+}
